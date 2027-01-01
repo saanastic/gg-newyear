@@ -1,0 +1,1206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#851c20">
+<title>Bauni & Giraffe — Our Little Story</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+  .photo-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:35px 25px;
+  padding:25px 10px;
+}
+
+.polaroid img {
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+@media(max-width:650px) {
+  .photo-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:25px 14px;
+  }
+
+  .polaroid img {
+    height:145px;
+  }
+}
+#quizProgress {
+  font-size:10px;
+  letter-spacing:3px;
+  color:#986b58;
+  margin-bottom:25px;
+}
+
+.quiz {
+  max-width:650px;
+  background:#f5ead6;
+  padding:clamp(25px,5vw,45px);
+  margin:auto;
+  color:#562c2c;
+  box-shadow:8px 10px 0 #511619;
+  transform:rotate(-.5deg);
+}
+
+.quiz h3 {
+  font:500 2rem/1.3 var(--serif);
+  margin-bottom:30px;
+}
+
+.quiz #answers button {
+  width:100%;
+  display:block;
+  margin:12px 0;
+  padding:16px;
+  text-align:left;
+  background:#eadcc6;
+  color:#562c2c;
+  border:1px solid #c8b39a;
+  transition:.2s;
+}
+
+.quiz #answers button:hover:not(:disabled) {
+  transform:translateX(5px);
+  background:#e2ccb0;
+}
+
+.quiz #answers button.correct {
+  background:#c9e4c4;
+  border:2px solid #438c4a;
+  color:#24572b;
+}
+
+.quiz #answers button.wrong {
+  background:#f0c4c0;
+  border:2px solid #bd4141;
+  color:#842727;
+}
+
+.quiz #answers button:disabled {
+  cursor:default;
+}
+
+#quizFeedback {
+  font:500 1.3rem var(--script);
+  min-height:30px;
+}
+
+#quizResult {
+  font:500 1.5rem/1.5 var(--script);
+  margin-top:20px;
+}
+
+.quiz-certificate {
+  background:#fffaf0;
+  border:2px dashed #a77c55;
+  padding:30px 15px;
+  margin-top:25px;
+  transform:rotate(1deg);
+}
+
+.quiz-certificate h3 {
+  color:#8e2024;
+  font:500 2.2rem var(--serif);
+  margin:10px;
+}
+:root {
+  --red:#8e2024;
+  --darkred:#571518;
+  --paper:#f5ead6;
+  --paper2:#eaddc5;
+  --ink:#562c2c;
+  --pink:#d77c86;
+  --gold:#bd9860;
+  --script:'Caveat',cursive;
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  color:var(--ink);
+  font-family:var(--sans);
+  background:
+    radial-gradient(ellipse at 50% 10%,#a83232,#75191e 65%,#511418);
+  overflow-x:hidden;
+}
+
+button {font:inherit;cursor:pointer}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:20;
+  opacity:.14;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+.music {
+  position:fixed;
+  z-index:50;
+  top:16px;
+  right:16px;
+  border:1px solid #fff8;
+  border-radius:30px;
+  padding:11px 17px;
+  color:white;
+  background:#531719dd;
+  backdrop-filter:blur(10px);
+}
+
+.intro {
+  position:fixed;
+  z-index:100;
+  inset:0;
+  background:
+    radial-gradient(ellipse at center,#a52b31,#65171b 75%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+  transition:opacity 1s,visibility 1s;
+}
+
+.intro.hide {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.intro-content {max-width:500px}
+
+.intro-small {
+  color:#f3d5c6;
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:10px;
+}
+
+.envelope {
+  position:relative;
+  width:210px;
+  height:145px;
+  margin:40px auto;
+  background:#e9d8ba;
+  border-radius:5px;
+  box-shadow:0 20px 50px #310c0c66;
+  display:grid;
+  place-items:center;
+  transition:transform .4s;
+}
+
+.envelope:hover {transform:translateY(-8px) rotate(-2deg)}
+
+.envelope:before {
+  content:"";
+  position:absolute;
+  top:0;
+  border-left:105px solid transparent;
+  border-right:105px solid transparent;
+  border-top:85px solid #d8c3a0;
+}
+
+.seal {
+  z-index:2;
+  width:48px;
+  height:48px;
+  background:#a52d39;
+  color:#fff0e5;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  box-shadow:0 3px 10px #53202055;
+}
+
+.intro h1 {
+  font:500 clamp(2.5rem,9vw,4.5rem)/1.05 var(--serif);
+  color:#fff0df;
+  margin:20px 0;
+}
+
+.intro h1 em {color:#f2b8b9}
+
+.intro p {color:#f0d5cb;line-height:1.7}
+
+.enter {
+  border:1px solid #f5d5bd;
+  background:#f2dfc5;
+  color:#692329;
+  padding:14px 28px;
+  border-radius:3px;
+  margin-top:18px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.enter:hover {background:white;transform:translateY(-3px)}
+
+main {opacity:0;transition:opacity 1.3s}
+main.visible {opacity:1}
+
+.hero {
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:90px 20px;
+}
+
+.hero-inner {max-width:750px}
+
+.eyebrow {
+  text-transform:uppercase;
+  letter-spacing:4px;
+  color:#f5c7ba;
+  font-size:11px;
+}
+
+.hero h1 {
+  font:600 clamp(3.8rem,12vw,8rem)/.95 var(--serif);
+  color:#fff1df;
+  margin:30px 0 15px;
+}
+
+.hero h1 em {
+  color:#f0b1b6;
+  font-weight:500;
+}
+
+.hero p {
+  color:#f4d8ce;
+  line-height:1.8;
+  max-width:500px;
+  margin:25px auto;
+}
+
+.hero .date {
+  font:500 1.3rem var(--script);
+  color:#f7c6bb;
+  margin-top:30px;
+}
+
+.primary {
+  background:#f0dfc7;
+  color:#6b292b;
+  border:0;
+  padding:14px 25px;
+  margin-top:15px;
+  box-shadow:4px 5px 0 #451316;
+  transition:.3s;
+}
+
+.primary:hover {transform:translate(-2px,-3px);box-shadow:7px 8px 0 #451316}
+
+section {padding:90px 20px;max-width:1050px;margin:auto}
+
+.kicker {
+  text-align:center;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:10px;
+  color:#efb9b0;
+}
+
+.section-title {
+  font:500 clamp(2.4rem,7vw,4.5rem)/1.1 var(--serif);
+  color:#fff0dc;
+  text-align:center;
+  margin:15px 0;
+}
+
+.section-title em {color:#f2b8b8}
+
+.section-copy {
+  text-align:center;
+  max-width:550px;
+  margin:0 auto 50px;
+  color:#f0d4c9;
+  line-height:1.8;
+}
+
+/* SCRAPBOOK */
+
+.scrapbook {
+  position:relative;
+  background:var(--paper);
+  color:var(--ink);
+  padding:45px 25px 65px;
+  max-width:900px;
+  margin:35px auto;
+  box-shadow:0 25px 60px #28090a66;
+  transform:rotate(-.5deg);
+}
+
+.scrapbook:before {
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid #bda98a;
+  pointer-events:none;
+}
+
+.scrapbook-heading {
+  text-align:center;
+  font:500 2.8rem var(--script);
+  margin:10px 0 30px;
+}
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+  align-items:center;
+  padding:10px;
+}
+
+.polaroid {
+  background:#fffdf8;
+  padding:9px 9px 34px;
+  box-shadow:0 6px 15px #37201f28;
+  position:relative;
+  transition:transform .35s;
+}
+
+.polaroid:hover {transform:rotate(0) scale(1.06)!important;z-index:2}
+
+.polaroid:nth-child(1){transform:rotate(-5deg)}
+.polaroid:nth-child(2){transform:rotate(3deg)}
+.polaroid:nth-child(3){transform:rotate(-2deg)}
+.polaroid:nth-child(4){transform:rotate(3deg)}
+.polaroid:nth-child(5){transform:rotate(-4deg)}
+.polaroid:nth-child(6){transform:rotate(4deg)}
+
+.polaroid img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+  background:#e2d4c2;
+}
+
+.polaroid span {
+  position:absolute;
+  bottom:6px;
+  left:0;
+  width:100%;
+  text-align:center;
+  font:500 1.4rem var(--script);
+}
+
+.tape {
+  position:absolute;
+  width:65px;
+  height:20px;
+  background:#d6a9a0bb;
+  top:-10px;
+  left:calc(50% - 32px);
+  transform:rotate(-5deg);
+}
+
+.sticker {
+  position:absolute;
+  font-size:30px;
+  right:12px;
+  top:12px;
+  z-index:2;
+}
+
+.scrapbook-note {
+  font:500 1.7rem/1.35 var(--script);
+  text-align:center;
+  max-width:550px;
+  margin:35px auto 5px;
+}
+
+/* LETTER */
+
+.letter {
+  max-width:730px;
+  background:
+    repeating-linear-gradient(transparent 0px,transparent 36px,#b8a7a055 37px),
+    var(--paper);
+  color:#633d3b;
+  margin:30px auto;
+  padding:55px clamp(25px,7vw,75px);
+  box-shadow:0 25px 55px #2d0b0d55;
+  position:relative;
+}
+
+.letter:after {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid #bba88a77;
+  pointer-events:none;
+}
+
+.letter-date {
+  text-align:right;
+  font:italic 1.4rem var(--script);
+}
+
+.letter h3 {
+  font:500 2.8rem var(--script);
+  margin:35px 0 20px;
+}
+
+.letter p {
+  font:500 1.35rem/1.75 var(--script);
+  margin:20px 0;
+}
+
+.signature {
+  text-align:right;
+  font:italic 2rem var(--script);
+  margin-top:35px;
+  color:#8a333a;
+}
+
+/* SECRET STARS */
+
+.secret-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  max-width:750px;
+  margin:auto;
+}
+
+.secret {
+  border:1px solid #ffffff35;
+  background:#fffdf0;
+  color:#792d34;
+  min-height:145px;
+  padding:20px 12px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  transition:.3s;
+  box-shadow:4px 5px 0 #521719;
+}
+
+.secret:hover {transform:translateY(-5px) rotate(-2deg)}
+
+.secret .star {font-size:32px}
+.secret p {font:500 1.3rem var(--script);margin:8px 0}
+
+.secret.revealed {background:#f0d8c1}
+
+/* QUIZ */
+
+.quiz {
+  background:var(--paper);
+  max-width:650px;
+  margin:auto;
+  padding:35px;
+  color:var(--ink);
+  text-align:center;
+  box-shadow:0 15px 40px #28090a55;
+}
+
+.quiz h3 {font:500 2rem var(--serif)}
+
+.quiz button {
+  display:block;
+  width:100%;
+  margin:10px 0;
+  background:#ead9c1;
+  border:1px solid #b99c7c;
+  padding:14px;
+  color:#563031;
+  transition:.2s;
+}
+
+.quiz button:hover {background:#d9b9a6}
+
+#quizResult {
+  font:500 1.7rem var(--script);
+  margin-top:20px;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin:40px auto;
+}
+
+.time-box {
+  background:#f2dfc7;
+  color:#69272d;
+  min-width:90px;
+  padding:20px 12px;
+  text-align:center;
+  box-shadow:4px 5px 0 #4e1619;
+}
+
+.time-box strong {
+  display:block;
+  font:500 2.5rem var(--serif);
+}
+
+.time-box span {
+  text-transform:uppercase;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+/* FINALE */
+
+.final {
+  min-height:80vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.final h2 {
+  font:500 clamp(3.5rem,12vw,8rem)/1 var(--serif);
+  color:#fff0dc;
+  margin:25px 0;
+}
+
+.final h2 em {color:#f2b6b8}
+
+.final p {
+  color:#f5d9cd;
+  font:500 1.7rem var(--script);
+}
+
+.footer {
+  text-align:center;
+  color:#f2c7ba;
+  padding:30px 15px 50px;
+  font:1.2rem var(--script);
+}
+
+/* FIREWORKS AND FLOATING HEARTS */
+
+#fireworks {
+  position:fixed;
+  inset:0;
+  z-index:30;
+  pointer-events:none;
+}
+
+.heart {
+  position:fixed;
+  pointer-events:none;
+  z-index:25;
+  animation:floatHeart 3s ease-out forwards;
+}
+
+@keyframes floatHeart {
+  to {transform:translateY(-220px) rotate(25deg);opacity:0}
+}
+
+@media(max-width:700px) {
+  .photo-grid {grid-template-columns:repeat(2,1fr);gap:22px}
+  .polaroid img {height:145px}
+  .secret-grid {grid-template-columns:repeat(2,1fr)}
+  section {padding:65px 18px}
+  .scrapbook {padding:35px 15px}
+  .letter {padding:45px 25px}
+}
+
+@media(max-width:380px) {
+  .photo-grid {gap:12px}
+  .polaroid img {height:120px}
+}
+#midnight-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #3b101b;
+  color: #f8eadb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.lock-content {
+  max-width: 500px;
+}
+
+.lock-date {
+  letter-spacing: 4px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.lock-content h1 {
+  font-size: 42px;
+  margin: 25px 0;
+}
+
+.lock-content h2 {
+  font-size: 20px;
+  margin-top: 25px;
+}
+
+#lock-countdown {
+  margin-top: 35px;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+  <div id="midnight-lock">
+  <div class="lock-content">
+    <p class="lock-date">31.12.2026 · 11:59 PM</p>
+    <h1>Well, well, well...</h1>
+    <p>Someone's a little impatient.</p>
+    <h2>Come back at midnight, Giraffe.</h2>
+    <p>Something special is waiting for you.</p>
+    <div id="lock-countdown"></div>
+  </div>
+</div>
+
+<!-- MUSIC -->
+
+
+<!-- OPENING ENVELOPE -->
+<div class="intro" id="intro">
+  <div class="intro-content">
+    <div class="intro-small">A letter for someone special</div>
+    <div class="envelope">
+      <div class="seal">♡</div>
+    </div>
+    <h1>You've got a little <em>love mail.</em></h1>
+    <p>Giraffe, someone has been keeping a little surprise for you.</p>
+    <button class="enter" id="enterBtn">Open your letter ♡</button>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">A little scrapbook of us · Est. whenever we began</div>
+    <h1>Bauni <em>&</em><br>Giraffe</h1>
+    <p>
+      Somewhere between everything gg,
+      random moments and endless teasing(genda),
+      you became my favourite part of every day(technicallly favorite second).
+    </p>
+    <div class="date">31 December, 2026 · One more chapter begins</div>
+    <button class="primary" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
+      Come see our little story ↓
+    </button>
+  </div>
+</header>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <div class="kicker">Chapter one · Pieces of us</div>
+  <h2 class="section-title">Our little <em>scrapbook.</em></h2>
+  <p class="section-copy">
+    this year was hell of a rollarcoaster (that explains why you loveeee six flags)
+  </p>
+
+  <div class="scrapbook">
+    <div class="scrapbook-heading">A few pages from our story ♡</div>
+
+    <div class="photo-grid">
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/january.jpg" alt="January">
+    <span>January · A new beginning</span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/february.jpg" alt="February">
+    <span>February ·  okay we talked every night</span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/march.jpg" alt="March">
+    <span>March · You and me and CONFUSION</span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/april.jpg" alt="April">
+    <span>April · "tum mere se baat nhi kr re ho"</span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/may.jpg" alt="May">
+    <span>May · Another chapter</span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/june.jpg" alt="June">
+    <span>June · another month </span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/july.jpg" alt="July">
+    <span>July · my fav month</span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/august.jpg" alt="August">
+    <span>August · i fell sick </span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/september.jpg" alt="September">
+    <span>September · i learnt</span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/october.jpg" alt="October">
+    <span>October · had thebest birthday my hagrid</span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/november.jpg" alt="November">
+    <span>November · i love you my gg</span>
+  </div>
+
+  <div class="polaroid">
+    <div class="tape"></div>
+    <img src="photos/december.jpg" alt="December">
+    <span>December · To be continued...</span>
+  </div>
+
+</div>
+
+    <div class="scrapbook-note">
+      "we clicked loads of photos but still i had none to add i wanna relive each moment and create new with you"
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section>
+  <div class="kicker">Chapter two · Written from my heart</div>
+  <h2 class="section-title">A letter for <em>Giraffe.</em></h2>
+
+  <div class="letter">
+    <div class="letter-date">December 31, 2026</div>
+
+    <h3>Dear Giraffe,</h3>
+
+    <p>
+      I learnt a lot and yes gg you THE MAIN HIGHLIGHT of 2026. my whole world revolves around you. i love you a lot and everyday i fall for you a little more, your rants, your comments, your fun banter. uff gg i love youu
+    </p>
+
+    <p>
+      You're my favourite notification, my favourite
+      distraction and the person. i lerant a lot from you and thank you for trusting me and letting go of things. this year i saw how beautiful it is to have emotions all beacuse of you. me being a selfish bitch was just surviving all alone now after your evtry things just changed positively and gg. 2026 has been best year of my entire life and i am not joking or exxagarating. i changed and i could feel it
+    </p>
+
+    <p>
+      Thank you for everything. i cant thank you enough beacuse its just i am always overwhelmed when i see your efforts and i will cherish each effort of my life spent with you. gg your efforts dont go in vain. i may not act right sometimes but oh baby i love your every effort, every word from your mouth
+    </p>
+
+    <p>
+      I hope 2027 brings you everything you've been
+      wishing for. i hope growth for OS(because its not u and me its OS ) I HOPE WE GET EVERYTHING WE WISH FOR. I have a fun activity planned for us bs yaad dila dena
+    </p>
+
+    <p>
+      And selfishly, i want to spend every seconf of 2027 with youuuuuuuu and not share it with anyone. I want more adventures, more photographs, more  ghummi ghummi, more kisses, more hugs
+      more ridiculous conversations and more ordinary
+      days with you.
+    </p>
+
+    <p>
+      I'm not promising to stop annoying you.
+      Let's keep our resolutions realistic.
+    </p>
+
+    <p>
+      Here's to another year of os.
+      And hopefully a lifetime of little chapters.
+    </p>
+
+    <div class="signature">Forever your Bauni ♡</div>
+  </div>
+</section>
+
+<!-- SECRET MESSAGES -->
+<section>
+  <div class="kicker">Chapter three · Little secrets</div>
+  <h2 class="section-title">A few things <em>I've hidden.</em></h2>
+  <p class="section-copy">Tap the little notes. They're all yours.</p>
+
+  <div class="secret-grid">
+
+    <button class="secret" data-message="daat dikha kehasa kro, mere lgte ho(bs kisi aur ke saamne daat dikhaye na tod dungi)">
+      <span class="star">✧</span><p>Open me</p>
+    </button>
+
+    <button class="secret" data-message="you are my man, my boy, my aalu ki bhujiya">
+      <span class="star">♡</span><p>A little note</p>
+    </button>
+
+    <button class="secret" data-message="i am sorry for making you go through that">
+      <span class="star">✦</span><p>Another one</p>
+    </button>
+
+    <button class="secret" data-message="You make the most ordinary days feel special.">
+      <span class="star">♥</span><p>For you</p>
+    </button>
+
+    <button class="secret" data-message="i will always be there for you whenevr things get tough. my shoulder is liitle but still you can sleep">
+      <span class="star">✧</span><p>Read this</p>
+    </button>
+
+    <button class="secret" data-message="thank you for giving me one last chance">
+      <span class="star">♡</span><p>Last secret</p>
+    </button>
+
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="kicker">Chapter four · The ultimate test</div>
+
+  <h2 class="section-title">
+    How well do you know <em>us?</em>
+  </h2>
+
+  <p class="section-copy">
+    Giraffe, let's see if you were actually paying attention.
+    No cheating. I'm watching.
+  </p>
+
+  <div class="quiz">
+
+    <div id="quizProgress">QUESTION 01 / 05</div>
+
+    <h3 id="question"></h3>
+
+    <div id="answers"></div>
+
+    <p id="quizFeedback"></p>
+
+    <div id="quizResult"></div>
+
+    <button class="primary" id="nextQuestion" style="display:none">
+      Next question →
+    </button>
+
+  </div>
+</section>
+<!-- COUNTDOWN -->
+<section>
+  <div class="kicker">Chapter five · A new beginning</div>
+  <h2 class="section-title">Counting down to <em>us in 2027.</em></h2>
+  <p class="section-copy">A whole new year of possibilities. And hopefully lots of us.</p>
+
+  <div class="countdown" id="countdown">
+    <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
+    <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
+    <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+    <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+  </div>
+  <p class="section-copy" id="countMessage"></p>
+</section>
+
+<!-- FINALE -->
+<section class="final" id="final">
+  <div>
+    <div class="kicker">Same favourite person · New chapter</div>
+    <h2>See you in<br><em>2027.</em></h2>
+    <p>More laughing. More growing. More memories. More us.</p>
+    <button class="primary" id="finalBtn">One last thing (i am sorry)♡</button>
+    <p id="finalMessage" style="display:none;font-size:2rem">
+      If I had to do this year all over again,<br>
+      I'd still want you in every version of it.<br>
+      Happy New Year, Giraffe. ♡
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  Made with love, a little paper and a lot of feelings.<br>
+  Yours, Bauni ♡
+</footer>
+
+</main>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const intro = document.getElementById('intro');
+  const main = document.getElementById('main');
+  const enterBtn = document.getElementById('enterBtn');
+
+  // Open the letter and reveal the page.
+  enterBtn.addEventListener('click', () => {
+    intro.classList.add('hide');
+    main.classList.add('visible');
+    setTimeout(() => intro.style.display = 'none', 1100);
+  });
+
+  // Secret notes.
+  document.querySelectorAll('.secret').forEach(button => {
+    button.addEventListener('click', () => {
+      const revealed = button.classList.toggle('revealed');
+      const p = button.querySelector('p');
+      p.textContent = revealed ? button.dataset.message : 'Open me';
+      button.querySelector('.star').textContent = revealed ? '♡' : '✧';
+    });
+  });
+
+  // Couple quiz.
+  const questions = [
+    { q: "Who is the more annoying one?", a: ["Bauni", "Giraffe", "Both equally"], correct: 2, message: "are ggwaa mai hu " },
+    { q: "Who is more likely to start a random conversation?", a: ["Bauni", "Giraffe", "Both of us"], correct: 2, message: "You should know who starts all the chaos(u)." },
+    { q: "What would Bauni choose for a perfect day?", a: ["Doing absolutely nothing together", "A boring meeting", "An entire day without talking"], correct: 0, message: "Obviously, quality time wins." },
+    { q: "What is the most important thing about us?", a: ["Winning arguments", "Making memories together", "Who gets the last word"], correct: 1, message: "Now THAT is the answer." },
+    { q: "Who loves the other person more?", a: ["Bauni", "Giraffe", "It's a tie"], correct: 2, message: "Nice try." }
+  ];
+
+  let currentQuestion = 0, score = 0, answered = false;
+  const questionEl = document.getElementById('question');
+  const answersEl = document.getElementById('answers');
+  const feedbackEl = document.getElementById('quizFeedback');
+  const resultEl = document.getElementById('quizResult');
+  const nextBtn = document.getElementById('nextQuestion');
+  const progressEl = document.getElementById('quizProgress');
+
+  function loadQuestion() {
+    answered = false;
+    const q = questions[currentQuestion];
+    progressEl.textContent = `QUESTION ${String(currentQuestion + 1).padStart(2, '0')} / ${questions.length}`;
+    questionEl.style.display = '';
+    answersEl.style.display = '';
+    feedbackEl.style.display = '';
+    questionEl.textContent = q.q;
+    answersEl.innerHTML = '';
+    feedbackEl.textContent = '';
+    resultEl.innerHTML = '';
+    nextBtn.style.display = 'none';
+
+    q.a.forEach((answer, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = answer;
+      button.addEventListener('click', () => checkAnswer(index));
+      answersEl.appendChild(button);
+    });
+  }
+
+  function checkAnswer(selected) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQuestion];
+    [...answersEl.querySelectorAll('button')].forEach((button, index) => {
+      button.disabled = true;
+      if (index === q.correct) button.classList.add('correct');
+      if (index === selected && selected !== q.correct) button.classList.add('wrong');
+    });
+
+    if (selected === q.correct) {
+      score++;
+      feedbackEl.textContent = `✓ Correct! ${q.message}`;
+    } else {
+      feedbackEl.textContent = '✗ Not quite! The correct answer is highlighted in green.';
+    }
+    nextBtn.textContent = currentQuestion === questions.length - 1 ? 'See my results ♡' : 'Next question →';
+    nextBtn.style.display = 'inline-block';
+  }
+
+  function showResults() {
+    questionEl.style.display = 'none';
+    answersEl.style.display = 'none';
+    feedbackEl.style.display = 'none';
+    nextBtn.style.display = 'none';
+    progressEl.textContent = 'THE RESULTS ARE IN';
+    const passed = score >= 3;
+    resultEl.innerHTML = `
+      <div class="quiz-certificate">
+        <div style="font-size:35px">${passed ? '♡' : '✧'}</div>
+        <h3>${passed ? 'You passed!' : 'Oh, Giraffe...'}</h3>
+        <p>You scored</p>
+        <div style="font-size:45px;color:#8e2024">${score}/5</div>
+        <p>${passed ? 'Officially certified as someone who knows us. Congratulations!' : 'Looks like you need to pay a little more attention to us.'}</p>
+        <p style="font-size:13px">Signed with love,<br>Bauni ♡</p>
+      </div>`;
+    if (passed) launchConfetti();
+  }
+
+  nextBtn.addEventListener('click', () => {
+    currentQuestion++;
+    if (currentQuestion < questions.length) loadQuestion();
+    else showResults();
+  });
+  loadQuestion();
+
+  function launchConfetti() {
+    const colors = ['#8e2024', '#e8a6a9', '#f5ead6', '#d5b57d', '#ffffff'];
+    for (let i = 0; i < 120; i++) {
+      const piece = document.createElement('div');
+      piece.style.cssText = `position:fixed;z-index:200;left:${Math.random()*100}vw;top:-15px;width:8px;height:12px;background:${colors[Math.floor(Math.random()*colors.length)]};pointer-events:none`;
+      document.body.appendChild(piece);
+      const duration = 2500 + Math.random() * 2500;
+      piece.animate(
+        [{ transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+         { transform: `translate(${Math.random()*200-100}px,110vh) rotate(${Math.random()*900}deg)`, opacity: .8 }],
+        { duration, easing: 'cubic-bezier(.2,.7,.3,1)' }
+      );
+      setTimeout(() => piece.remove(), duration);
+    }
+  }
+
+  // New Year countdown (India Standard Time).
+  const target = new Date('2027-01-01T00:00:00+05:30').getTime();
+  function updateCountdown() {
+    const difference = target - Date.now();
+    if (difference <= 0) {
+      ['days', 'hours', 'minutes', 'seconds'].forEach(id => document.getElementById(id).textContent = '00');
+      document.getElementById('countMessage').textContent = 'HAPPY NEW YEAR 2027, GIRAFFE! ♡';
+      return;
+    }
+    document.getElementById('days').textContent = String(Math.floor(difference / 86400000)).padStart(2, '0');
+    document.getElementById('hours').textContent = String(Math.floor(difference % 86400000 / 3600000)).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(Math.floor(difference % 3600000 / 60000)).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(Math.floor(difference % 60000 / 1000)).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Final message and fireworks.
+  document.getElementById('finalBtn').addEventListener('click', () => {
+    document.getElementById('finalMessage').style.display = 'block';
+    document.getElementById('finalBtn').textContent = 'Forever & always ♡';
+    launchFireworks();
+  });
+
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  let particles = [], animationRunning = false;
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function launchFireworks() {
+    canvas.style.zIndex = '40';
+    for (let burst = 0; burst < 5; burst++) {
+      setTimeout(() => {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height * .6;
+        for (let i = 0; i < 55; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 5 + 2;
+          particles.push({
+            x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+            life: 1,
+            color: ['#f9d9bd', '#f5a6b4', '#fff0dc', '#e9bd78'][Math.floor(Math.random() * 4)]
+          });
+        }
+        if (!animationRunning) animateFireworks();
+      }, burst * 400);
+    }
+  }
+
+  function animateFireworks() {
+    if (animationRunning) return;
+    animationRunning = true;
+    function frame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += .035; p.life -= .012;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+      });
+      particles = particles.filter(p => p.life > 0);
+      ctx.globalAlpha = 1;
+      if (particles.length) requestAnimationFrame(frame);
+      else {
+        animationRunning = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.zIndex = '30';
+      }
+    }
+    frame();
+  }
+
+  // Tiny floating hearts on button clicks.
+  document.addEventListener('click', event => {
+    if (!event.target.closest('button')) return;
+    const heart = document.createElement('span');
+    heart.className = 'heart';
+    heart.textContent = ['♡', '♥', '✧'][Math.floor(Math.random() * 3)];
+    heart.style.left = `${event.clientX}px`;
+    heart.style.top = `${event.clientY}px`;
+    heart.style.color = '#ffd3c9';
+    heart.style.fontSize = '24px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  });
+});
+const unlockTime = new Date("2027-01-01T00:00:00+05:30").getTime();
+
+function checkMidnight() {
+  const now = Date.now();
+  const lock = document.getElementById("midnight-lock");
+  const countdown = document.getElementById("lock-countdown");
+
+  if (now >= unlockTime) {
+    lock.style.display = "none";
+    return;
+  }
+
+  const remaining = unlockTime - now;
+
+  const hours = Math.floor(remaining / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  countdown.textContent =
+    `${hours}h ${minutes}m ${seconds}s`;
+}
+
+checkMidnight();
+setInterval(checkMidnight, 1000);
+</script>
+</body>
+</html>
